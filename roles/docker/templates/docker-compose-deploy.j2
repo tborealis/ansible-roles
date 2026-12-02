@@ -16,6 +16,13 @@
 # token), instead of root's. It lasts as long as the deploy.
 set -euo pipefail
 
+# A caller can go away mid-deploy, e.g. a CI job that is cancelled or times out
+# while it deploys over SSH, closing this script's output. The next write would
+# then kill it with SIGPIPE, possibly between recording the digest and rolling
+# back, so all output goes through a tee that ignores the closed stream and keeps
+# reading.
+exec 2> >(tee -p /dev/null >&2) >&2
+
 usage() {
     echo "Usage: docker-compose-deploy <{{ docker_compose_deployable | map(attribute='name') | join('|') }}> <sha256:digest>" >&2
     exit 2

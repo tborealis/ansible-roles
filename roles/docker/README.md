@@ -81,7 +81,9 @@ service is down while it starts. If the containers aren't running and healthy
 within `wait_timeout`, it redeploys the previous image (or, on a first deploy, stops the
 project) and exits non-zero. The role leaves such a project down until its first deploy, then
 brings it up with the recorded image, so provisioning never reverts a deploy. How CI runs it,
-e.g. through an SSH key whose forced command runs it with sudo, is up to the playbook.
+e.g. through an SSH key whose forced command runs it with sudo, is up to the playbook. A deploy
+carries on if its caller goes away, e.g. a CI job cancelled mid-deploy: it ignores its output
+closing, so it still finishes or rolls back.
 
 A deploy pulls with root's logins (`docker_registries`) unless the project sets
 `deploy.stdin_login` to a registry host. The script then reads a username and a password for
