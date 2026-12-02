@@ -11,6 +11,8 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+## [10.0.1] - 2026-12-02
+
 ### Changed
 
 - **meta:** release tags drop the `v` prefix: this release and later ones are tagged
