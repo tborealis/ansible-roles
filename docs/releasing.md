@@ -14,7 +14,8 @@ The collection follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - **PATCH** — bug fixes, lint fixes, or dependency bumps with no role behaviour change.
 
 `galaxy.yml`'s `version:` is bumped only when cutting a release, and CI enforces that a
-pushed `vX.Y.Z` tag matches it.
+pushed `X.Y.Z` tag matches it. Releases up to 10.0.0 were tagged `vX.Y.Z`; those tags
+remain so existing pins keep working.
 
 ## Changelog
 
@@ -50,18 +51,18 @@ Dependabot PRs automatically).
 
 ## Cutting a release
 
-1. `make release VERSION=vX.Y.Z` (wraps `scripts/cut-release.sh`) — bumps `galaxy.yml`
+1. `make release VERSION=X.Y.Z` (wraps `scripts/cut-release.sh`) — bumps `galaxy.yml`
    and promotes `[Unreleased]` to `## [X.Y.Z] - <today>`. It does not commit, branch, or
    tag. (You can also make these two edits by hand.)
 2. Commit on a release branch, open a PR, review, and merge to `main`:
 
-       git switch -c release/vX.Y.Z
+       git switch -c release/X.Y.Z
        git add galaxy.yml CHANGELOG.md
-       git commit -m "Release vX.Y.Z"
+       git commit -m "Release X.Y.Z"
 
 3. After merge, tag `main` and push the tag:
 
-       git tag vX.Y.Z && git push origin vX.Y.Z
+       git tag X.Y.Z && git push origin X.Y.Z
 
 4. `.github/workflows/release.yml` runs `verify-release` (the tag matches `galaxy.yml`
    and a `## [X.Y.Z]` changelog section exists) and publishes a GitHub Release using that

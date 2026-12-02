@@ -103,7 +103,7 @@ so, add **BREAKING** to the entry and recommend a MAJOR bump in the PR descripti
 entry is warranted (pure CI/docs), apply the `skip-changelog` label instead. CI blocks
 PRs that don't touch `CHANGELOG.md` unless that label is set.
 
-**Cut a release** with `make release VERSION=vX.Y.Z` (bumps `galaxy.yml` and promotes
-`[Unreleased]` to a dated heading), commit on a `release/vX.Y.Z` branch, merge to
-`main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`. CI verifies the tag matches
+**Cut a release** with `make release VERSION=X.Y.Z` (bumps `galaxy.yml` and promotes
+`[Unreleased]` to a dated heading), commit on a `release/X.Y.Z` branch, merge to
+`main`, then `git tag X.Y.Z && git push origin X.Y.Z`. CI verifies the tag matches
 `galaxy.yml`/`CHANGELOG.md` and publishes the GitHub Release.
