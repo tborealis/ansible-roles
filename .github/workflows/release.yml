@@ -2,7 +2,7 @@ name: release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
 
 jobs:
   verify-release:
@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Tag matches galaxy.yml and CHANGELOG.md
         run: |
-          ver="${GITHUB_REF_NAME#v}"
+          ver="$GITHUB_REF_NAME"
           gy="$(grep -E '^version:' galaxy.yml | awk '{print $2}')"
           [ "$gy" = "$ver" ] || { echo "::error::galaxy.yml ($gy) != tag ($ver)"; exit 1; }
           grep -qE "^## \[${ver}\]" CHANGELOG.md || { echo "::error::No CHANGELOG.md section for [$ver]"; exit 1; }
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Extract release notes
         run: |
-          ver="${GITHUB_REF_NAME#v}"
+          ver="$GITHUB_REF_NAME"
           awk -v v="$ver" '$0 ~ "^## \\["v"\\]" {f=1; next} f && /^## \[/ {exit} f' CHANGELOG.md > NOTES.md
       - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:

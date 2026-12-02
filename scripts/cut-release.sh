@@ -3,14 +3,14 @@
 # heading and bump galaxy.yml to match. Does not commit, branch, push, or tag.
 #
 # Usage:
-#   scripts/cut-release.sh vX.Y.Z
+#   scripts/cut-release.sh X.Y.Z
 #
 # Then:
-#   git switch -c release/vX.Y.Z
+#   git switch -c release/X.Y.Z
 #   git add galaxy.yml CHANGELOG.md
-#   git commit -m "Release vX.Y.Z"
+#   git commit -m "Release X.Y.Z"
 #   # open a PR, merge to main, then:
-#   git tag vX.Y.Z && git push origin vX.Y.Z
+#   git tag X.Y.Z && git push origin X.Y.Z
 
 set -euo pipefail
 
@@ -18,24 +18,23 @@ REPO_ROOT=$(git rev-parse --show-toplevel)
 cd "$REPO_ROOT"
 
 VERSION=${1:-}
-[[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must look like vX.Y.Z" >&2; exit 2; }
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must look like X.Y.Z (no leading v)" >&2; exit 2; }
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "Working tree is not clean. Commit or stash first." >&2
   exit 1
 fi
 
-PLAIN=${VERSION#v}
 DATE=$(date +%F)
 
 grep -qE '^## \[Unreleased\]' CHANGELOG.md || { echo "No '## [Unreleased]' section in CHANGELOG.md" >&2; exit 1; }
 
-echo "Bumping galaxy.yml to $PLAIN"
-sed -i.bak -E "s/^version:.*/version: $PLAIN/" galaxy.yml
+echo "Bumping galaxy.yml to $VERSION"
+sed -i.bak -E "s/^version:.*/version: $VERSION/" galaxy.yml
 rm -f galaxy.yml.bak
 
-echo "Promoting [Unreleased] to [$PLAIN] - $DATE in CHANGELOG.md"
-sed -i.bak -E "s/^## \[Unreleased\].*/## [Unreleased]\n\n## [$PLAIN] - $DATE/" CHANGELOG.md
+echo "Promoting [Unreleased] to [$VERSION] - $DATE in CHANGELOG.md"
+sed -i.bak -E "s/^## \[Unreleased\].*/## [Unreleased]\n\n## [$VERSION] - $DATE/" CHANGELOG.md
 rm -f CHANGELOG.md.bak
 
 cat <<EOF

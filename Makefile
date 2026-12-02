@@ -19,7 +19,7 @@ check-keys:
 
 release:
 ifndef VERSION
-	$(error VERSION is required, e.g. make release VERSION=v1.2.3)
+	$(error VERSION is required, e.g. make release VERSION=1.2.3)
 endif
 	./scripts/cut-release.sh $(VERSION)
 

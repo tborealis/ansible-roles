@@ -11,6 +11,12 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Changed
+
+- **meta:** release tags drop the `v` prefix: this release and later ones are tagged
+  `X.Y.Z`, so pin new versions as `ansible-roles.git,X.Y.Z`. The `vX.Y.Z` tags up to
+  v10.0.0 stay, so existing pins keep working.
+
 ### Fixed
 
 - **docker:** `docker-compose-deploy` carries on when its caller goes away, e.g. a CI job
