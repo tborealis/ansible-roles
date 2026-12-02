@@ -674,6 +674,39 @@
           - >-
             docker_verify_bad_deploy.stderr is search('app: rolled-back digest=' ~ docker_verify_app_digests[1])
 
+    # As when CI over SSH is cancelled mid-deploy: the caller stops reading at once
+    - name: Deploy the unhealthy image to a caller that has gone away
+      ansible.builtin.shell:
+        cmd: |
+          set -o pipefail
+          /usr/local/sbin/docker-compose-deploy app {{ docker_verify_app_digests[1] }} 2>&1 | true
+        executable: /bin/bash
+      register: docker_verify_orphan_deploy
+      changed_when: true
+      failed_when: docker_verify_orphan_deploy.rc != 1
+
+    - name: Read the app project's recorded image after the orphaned deploy
+      ansible.builtin.slurp:
+        src: /etc/compose/app/deploy.env
+      register: docker_verify_app_orphan_deployed
+
+    - name: Read the app project's history after the orphaned deploy
+      ansible.builtin.slurp:
+        src: /var/log/docker-compose/app.log
+      register: docker_verify_app_orphan_history
+
+    - name: Assert the orphaned deploy still rolled back
+      ansible.builtin.assert:
+        that:
+          - >-
+            docker_verify_app_orphan_deployed.content | b64decode
+            == 'APP_IMAGE=localhost:5000/probe/app@' ~ docker_verify_app_digests[0] ~ '\n'
+          - >-
+            (docker_verify_app_orphan_history.content | b64decode).splitlines() | last
+            is search(' rolled-back digest=' ~ docker_verify_app_digests[1]
+                      ~ ' previous=' ~ docker_verify_app_digests[0] ~ ' ')
+        fail_msg: "{{ (docker_verify_app_orphan_history.content | b64decode).splitlines() | last }}"
+
     - name: Apply the role logging out of the registry
       ansible.builtin.include_role:
         name: tborealis.roles.docker

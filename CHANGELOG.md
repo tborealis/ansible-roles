@@ -11,6 +11,13 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Fixed
+
+- **docker:** `docker-compose-deploy` carries on when its caller goes away, e.g. a CI job
+  cancelled or timed out while it deploys over SSH. The closed output used to kill it with
+  SIGPIPE on its next write, possibly between recording the digest and rolling back; its
+  output now goes through a tee that ignores the closed stream.
+
 ## [10.0.0] - 2026-11-25
 
 ### Added
