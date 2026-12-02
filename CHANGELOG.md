@@ -23,6 +23,10 @@ flagged with **BREAKING** and require a MAJOR version bump.
   cancelled or timed out while it deploys over SSH. The closed output used to kill it with
   SIGPIPE on its next write, possibly between recording the digest and rolling back; its
   output now goes through a tee that ignores the closed stream.
+- **chrome:** installs `fonts-liberation`, which the `google-chrome-stable` package
+  brought in before the move to Chrome for Testing. Without it, Arial, Helvetica,
+  Times New Roman and Courier New fell back to DejaVu, whose wider glyphs pushed text
+  laid out for them past its box, e.g. in rendered PDFs.
 
 ## [10.0.0] - 2026-11-25
 

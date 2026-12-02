@@ -36,6 +36,54 @@
         that:
           - "'<html>' in chrome_verify_headless.stdout"
 
+    # Chrome swaps in a metric-compatible font for Arial and the others only when
+    # one is installed. Otherwise they fall back to the default font, so the
+    # three Liberation families, being absent, would all measure the same.
+    - name: Write a font metrics probe page
+      ansible.builtin.copy:
+        dest: /var/tmp/molecule-chrome-fonts.html
+        mode: "0644"
+        content: |
+          <body><script>
+          const ctx = document.createElement('canvas').getContext('2d');
+          const width = family => {
+            ctx.font = `16px ${family}`;
+            return ctx.measureText('The quick brown fox jumps over the lazy dog').width;
+          };
+          document.body.textContent = JSON.stringify({
+            arial: width('Arial'),
+            helvetica: width('Helvetica'),
+            times: width('"Times New Roman"'),
+            courier: width('"Courier New"'),
+            sans: width('"Liberation Sans"'),
+            serif: width('"Liberation Serif"'),
+            mono: width('"Liberation Mono"'),
+          });
+          </script></body>
+
+    - name: Measure text in each font family with headless chrome
+      ansible.builtin.command: >-
+        /usr/local/bin/google-chrome --headless --no-sandbox
+        --disable-dev-shm-usage --disable-gpu --dump-dom
+        file:///var/tmp/molecule-chrome-fonts.html
+      register: chrome_verify_fonts
+      changed_when: false
+
+    - name: Assert Arial, Helvetica, Times New Roman and Courier New get Liberation metrics
+      ansible.builtin.assert:
+        that:
+          - chrome_verify_font_widths.arial == chrome_verify_font_widths.sans
+          - chrome_verify_font_widths.helvetica == chrome_verify_font_widths.sans
+          - chrome_verify_font_widths.times == chrome_verify_font_widths.serif
+          - chrome_verify_font_widths.courier == chrome_verify_font_widths.mono
+          - >-
+            [chrome_verify_font_widths.sans, chrome_verify_font_widths.serif,
+             chrome_verify_font_widths.mono] | unique | length == 3
+        fail_msg: "{{ chrome_verify_font_widths | to_json }}"
+      vars:
+        chrome_verify_font_widths: >-
+          {{ chrome_verify_fonts.stdout | regex_search('\{.*\}') | from_json }}
+
     - name: Stat the chromedriver link
       ansible.builtin.stat:
         path: /usr/local/bin/chromedriver

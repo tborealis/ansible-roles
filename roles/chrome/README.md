@@ -19,4 +19,4 @@ Chrome processes already running keep working after their files are deleted.
 | `chrome_chromedriver_version` | `{{ chrome_version }}` | ChromeDriver channel, major milestone or exact version to install |
 | `chrome_install_chromedriver` | `false` | Whether to install ChromeDriver |
 | `chrome_remove_system_chrome` | `false` | Remove system-installed Chrome first |
-| `chrome_system_dependencies` | See defaults | System dependencies for Chrome (packages renamed per Debian release are appended automatically) |
+| `chrome_system_dependencies` | See defaults | System dependencies for Chrome (packages renamed per Debian release are appended automatically). Includes `fonts-liberation`, which gives Arial, Helvetica, Times New Roman and Courier New metric-compatible substitutes; keep it if you override the list |
