@@ -9,6 +9,7 @@ chrome_remove_system_chrome: false
 # chrome_release_dependencies (vars/main.yml) and are appended to this list.
 chrome_system_dependencies:
   - unzip # unpacks the Chrome for Testing archives
+  - fonts-liberation # metric-compatible Arial, Helvetica, Times New Roman and Courier New
   - libc6
   - libcairo2
   - libdbus-1-3
