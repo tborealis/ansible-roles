@@ -11,6 +11,22 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Security
+
+- **gpg:** private keys and their passphrases no longer print on every run. The include
+  loops over users and keys had no `loop_control.label`, so each `included:` line printed
+  the whole entry; they now show the user or key id.
+- **aws:** the credential key-pairing assert no longer prints each profile's access and
+  secret keys; it loops over profile names. `loop_control.label` only shortens the
+  `(item=…)` header, and the result still printed the whole item.
+- **docker:** a Compose project that fails validation no longer prints its `env` and
+  `secrets` (nor does any project at `-v`).
+- **nginx:** `nginx_basic_auth` passwords no longer appear at `-v` or when the htpasswd
+  task fails.
+- **env_file:** env file values no longer appear at `-v` or when the task fails.
+- **base:** user password hashes no longer appear at `-v` or when a user task fails.
+- **ssl:** private keys no longer appear at `-v` or when the task fails.
+
 ## [10.0.1] - 2026-12-02
 
 ### Changed
