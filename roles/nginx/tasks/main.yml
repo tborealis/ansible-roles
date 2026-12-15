@@ -124,15 +124,18 @@
 - name: Write basic auth passwords
   community.general.htpasswd:
     crypt_scheme: ldap_sha1
-    name: "{{ item.name }}"
-    password: "{{ item.password }}"
-    path: "{{ item.path }}"
+    name: "{{ nginx_basic_auth_entry.name }}"
+    password: "{{ nginx_basic_auth_entry.password }}"
+    path: "{{ item }}"
     mode: "0600"
     owner: "{{ nginx_user }}"
-  with_items: "{{ nginx_basic_auth }}"
-  notify: Reload nginx
+  # The result shows the whole item even with a label, so loop over paths.
+  loop: "{{ nginx_basic_auth | map(attribute='path') }}"
   loop_control:
-    label: "{{ item.path }}"
+    index_var: nginx_basic_auth_index
+  vars:
+    nginx_basic_auth_entry: "{{ nginx_basic_auth[nginx_basic_auth_index] }}"
+  notify: Reload nginx
 
 - name: Enable vhosts
   ansible.builtin.file:
