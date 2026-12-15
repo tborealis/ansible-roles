@@ -11,3 +11,4 @@
   with_items: "{{ gpg_config }}"
   loop_control:
     loop_var: gpg_user_config
+    label: "{{ gpg_user_config.user }}"
