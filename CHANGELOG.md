@@ -11,6 +11,14 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Security
+
+- **apt_keys:** replaced the compromised Redis APT signing key (`5F4349D6BF53AA0C`,
+  revoked by Redis on 2026-12-16) with its replacement
+  (`7D18B3118601AE8E7164060C1DAFBC586C45B649`). Since that date packages.redis.io is
+  signed only with the new key, so `apt-get update` fails on hosts with the redis repo
+  until the role is re-run. The upstream key URL is now `https://packages.redis.io/keys/deb`.
+
 ## [11.0.0] - 2026-12-16
 
 ### Security
