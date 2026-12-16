@@ -61,7 +61,7 @@ official nodejs.org tarballs with curl at converge time.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `node_nvm_version` | `"0.40.5"` | nvm release; installed per user as a git clone of nvm-sh/nvm at this tag |
+| `node_nvm_version` | `"0.42.0"` | nvm release; installed per user as a git clone of nvm-sh/nvm at this tag |
 | `node_nvm_config` | `[]` | Per-user config; see below |
 
 ```yaml

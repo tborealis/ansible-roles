@@ -42,5 +42,5 @@ node_npmrc: []
 #     versions:
 #       - version: 20          # or 'system' to skip installing
 #         global_packages: [semver]
-node_nvm_version: "0.40.5"
+node_nvm_version: "0.42.0"
 node_nvm_config: []
