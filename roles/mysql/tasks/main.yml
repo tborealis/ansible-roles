@@ -161,21 +161,27 @@
 
 - name: Create users
   ansible.mysql.mysql_user:
-    name: "{{ item.name }}"
-    host: "{{ item.host | default('localhost') }}"
+    name: "{{ item }}"
+    host: "{{ mysql_user.host | default('localhost') }}"
     plugin: caching_sha2_password
-    plugin_auth_string: "{{ item.password }}"
-    salt: "{{ item.salt | default(omit) }}"
-    priv: "{{ item.priv | default('*.*:USAGE') }}"
+    plugin_auth_string: "{{ mysql_user.password }}"
+    salt: "{{ mysql_user.salt | default(omit) }}"
+    priv: "{{ mysql_user.priv | default('*.*:USAGE') }}"
     state: present
     login_user: root
     login_password: "{{ mysql_root_password }}"
     login_unix_socket: "{{ mysql_login_unix_socket }}"
     column_case_sensitive: true
-  no_log: true
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ mysql_users | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}@{{ item.host | default('localhost') }}"
-  with_items: "{{ mysql_users }}"
+    index_var: mysql_user_index
+    label: "{{ item }}@{{ mysql_user.host | default('localhost') }}"
+  vars:
+    mysql_user: "{{ mysql_users[mysql_user_index] }}"
+  # mysql_user does not mask plugin_auth_string, which -vvv prints with the
+  # module arguments.
+  no_log: "{{ ansible_verbosity >= 3 }}"
 
 - name: Remove temporary mysql_native_password config
   ansible.builtin.file:
