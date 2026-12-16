@@ -44,6 +44,10 @@ vars:
   nginx_basic_auth_entry: "{{ nginx_basic_auth[nginx_basic_auth_index] }}"
 ```
 
+If the module itself prints the secret at some verbosity (its argument spec lacks
+`no_log`, or its result echoes a credential), keep the identifier loop and add
+`no_log: "{{ ansible_verbosity >= N }}"` for that level, as `mysql` and `docker` do.
+
 An `include_tasks` loop prints only its label, so it may loop over secret-bearing items,
 but it must set `loop_control.label`: without one the `included:` line prints the whole item.
 

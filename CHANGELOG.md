@@ -27,6 +27,17 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **base:** user password hashes no longer appear at `-v` or when a user task fails.
 - **ssl:** private keys no longer appear at `-v` or when the task fails.
 
+### Changed
+
+- **apache2:** the basic auth task shows each user name instead of
+  `(item=(censored due to no_log))`; it loops over names instead of using `no_log`.
+- **mysql:** the user task shows `name@host` instead of a censored item. It stays
+  censored at `-vvv`, where `mysql_user` would print the password with its arguments.
+- **pgsql:** the user task shows each user name instead of a censored item.
+- **docker:** registry logins and Compose secrets show the registry and secret name
+  instead of a censored item. Logins stay censored from `-v`, where the login result can
+  hold an identity token, and Compose secrets stay out of `--diff`.
+
 ## [10.0.1] - 2026-12-02
 
 ### Changed
