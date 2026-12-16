@@ -24,12 +24,13 @@
 
     # nvm's only submodule is a test fixture, and on tags <= 0.40.3 its URL
     # is SSH (git@github.com:), which needs a key or agent the host may lack.
+    # Not shallow: from ansible-core 2.21.6 and 2.22, the git module crashes
+    # re-running a shallow clone of a tag (ansible/ansible#87872); see #224.
     - name: "Install nvm {{ node_nvm_version }}"
       ansible.builtin.git:
         repo: https://github.com/nvm-sh/nvm
         dest: "~/.nvm"
         version: "v{{ node_nvm_version }}"
-        depth: 1
         recursive: false
 
     - name: Manage nvm initialisation in .bashrc

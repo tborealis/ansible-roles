@@ -17,7 +17,7 @@ This role absorbed the removed `yarn` and `nvm` roles — see
 | `node_yarn_enabled` | `false` | Install Yarn classic globally via npm |
 | `node_yarn_version` | `"1.22.22"` | Exact Yarn classic version |
 | `node_pnpm_enabled` | `false` | Install pnpm globally via npm |
-| `node_pnpm_version` | `"11.13.1"` | Exact pnpm version |
+| `node_pnpm_version` | `"12.29.0"` | Exact pnpm version |
 | `node_global_packages` | `[]` | Global npm packages to install (`name` or `name@version`) |
 | `node_npmrc` | `[]` | npmrc entries; each item is `{template, dir, user}` |
 
@@ -28,7 +28,7 @@ run when given a range or dist-tag. Disabling a manager does not uninstall it.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `node_n_version` | `"10.2.0"` | tj/n release to install |
+| `node_n_version` | `"12.0.0"` | tj/n release to install |
 | `node_n_checksum` | (matching sha256) | sha256 of `bin/n` at that tag; update together with `node_n_version` |
 | `node_n_versions` | `[]` | Node versions to cache; items are `{version, global_packages}` |
 | `node_n_prune` | `true` | Remove cached versions not listed in `node_n_versions` |
@@ -61,7 +61,7 @@ official nodejs.org tarballs with curl at converge time.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `node_nvm_version` | `"0.40.5"` | nvm release; installed per user as a git clone of nvm-sh/nvm at this tag |
+| `node_nvm_version` | `"0.42.0"` | nvm release; installed per user as a git clone of nvm-sh/nvm at this tag |
 | `node_nvm_config` | `[]` | Per-user config; see below |
 
 ```yaml

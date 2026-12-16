@@ -10,8 +10,8 @@
 node_version_manager: none
 
 # tj/n release used by the n manager, and the sha256 of bin/n at that tag.
-node_n_version: "10.2.0"
-node_n_checksum: "e4f5baa2e912d3a39b50d9f617de03acf2b4eeb3590f0a4181123f8393da1a19"
+node_n_version: "12.0.0"
+node_n_checksum: "237cd162702378f121786691965575098b40e11f80425c81b27c64ca662ae813"
 # Node versions to cache with `n download`. Item shape:
 #   - version: 20            # major (caches the latest of the major once) or exact X.Y.Z
 #     global_packages: [semver]   # optional, installed into that version's cache
@@ -30,7 +30,7 @@ node_npm_version: ""
 node_yarn_enabled: false
 node_yarn_version: "1.22.22"
 node_pnpm_enabled: false
-node_pnpm_version: "11.13.1"
+node_pnpm_version: "12.29.0"
 
 node_global_packages: []
 node_npmrc: []
@@ -42,5 +42,5 @@ node_npmrc: []
 #     versions:
 #       - version: 20          # or 'system' to skip installing
 #         global_packages: [semver]
-node_nvm_version: "0.40.5"
+node_nvm_version: "0.42.0"
 node_nvm_config: []

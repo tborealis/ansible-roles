@@ -26,9 +26,20 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **env_file:** env file values no longer appear at `-v` or when the task fails.
 - **base:** user password hashes no longer appear at `-v` or when a user task fails.
 - **ssl:** private keys no longer appear at `-v` or when the task fails.
+- **mailpit:** install Mailpit 1.35.1 (was 1.34.0), which fixes GHSA-9m8h-fcwh-x67p
+  (unbounded rewritten proxied stylesheets) and hardens SMTP, search and message
+  parsing, e.g. at most 100 SMTP connections from one address.
 
 ### Changed
 
+- **node:** **BREAKING** — install pnpm 12.29.0 (was 11.13.1). Projects that pnpm 12 runs
+  (those not pinning an older pnpm through `packageManager`) see its new behaviour: git
+  dependencies on GitHub, GitLab and Bitbucket resolve through canonical HTTPS URLs (reach
+  private ones over SSH with git's `url.<base>.insteadOf`); an unknown
+  `pnpm-workspace.yaml` setting fails a project that pins a matching pnpm;
+  `--frozen-lockfile false` is gone (use `--no-frozen-lockfile`); `pnpm add -g yarn`
+  installs current Yarn rather than Classic; and global commands under `sudo` are refused.
+  Pin `node_pnpm_version: "11.29.1"` to stay on pnpm 11.
 - **apache2:** the basic auth task shows each user name instead of
   `(item=(censored due to no_log))`; it loops over names instead of using `no_log`.
 - **mysql:** the user task shows `name@host` instead of a censored item. It stays
@@ -37,6 +48,24 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **docker:** registry logins and Compose secrets show the registry and secret name
   instead of a censored item. Logins stay censored from `-v`, where the login result can
   hold an identity token, and Compose secrets stay out of `--diff`.
+- **aws:** install AWS CLI 2.44.1 (was 2.35.22) and Session Manager plugin 1.2.896.0
+  (was 1.2.835.0).
+- **phpbu:** install phpbu 6.0.34 (was 6.0.33). Its SFTP sync can now check the server's
+  host key, through the new opt-in `hostKeyFingerprint` option.
+- **node:** install n 12.0.0 (was 10.2.0). n 11 and 12 change only the `latest` and
+  `current` labels (alphas are now `latest-any`) and deprecate the support aliases; the
+  role's explicit versions behave as before.
+- **node:** install nvm 0.42.0 (was 0.40.5). nvm now refuses a download whose checksum
+  it cannot verify.
+- **meta:** lint and Molecule run on ansible-core 2.22.1 (was 2.21.5) and Molecule 26.12.0.
+  Deploy with ansible-core 2.22 too.
+
+### Fixed
+
+- **node:** nvm is cloned in full instead of shallow. From ansible-core 2.21.6 and in
+  2.22, the git module crashes re-running a shallow clone of a tag (`'NoneType' object has
+  no attribute 'startswith'`), so every converge after the first failed. Existing shallow
+  clones keep working without a re-clone. (#224 tracks going back to shallow.)
 
 ## [10.0.1] - 2026-12-02
 
