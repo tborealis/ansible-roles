@@ -26,6 +26,9 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **env_file:** env file values no longer appear at `-v` or when the task fails.
 - **base:** user password hashes no longer appear at `-v` or when a user task fails.
 - **ssl:** private keys no longer appear at `-v` or when the task fails.
+- **mailpit:** install Mailpit 1.35.1 (was 1.34.0), which fixes GHSA-9m8h-fcwh-x67p
+  (unbounded rewritten proxied stylesheets) and hardens SMTP, search and message
+  parsing, e.g. at most 100 SMTP connections from one address.
 
 ### Changed
 
@@ -37,6 +40,15 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **docker:** registry logins and Compose secrets show the registry and secret name
   instead of a censored item. Logins stay censored from `-v`, where the login result can
   hold an identity token, and Compose secrets stay out of `--diff`.
+- **aws:** install AWS CLI 2.44.1 (was 2.35.22) and Session Manager plugin 1.2.896.0
+  (was 1.2.835.0).
+- **phpbu:** install phpbu 6.0.34 (was 6.0.33). Its SFTP sync can now check the server's
+  host key, through the new opt-in `hostKeyFingerprint` option.
+- **node:** install n 12.0.0 (was 10.2.0). n 11 and 12 change only the `latest` and
+  `current` labels (alphas are now `latest-any`) and deprecate the support aliases; the
+  role's explicit versions behave as before.
+- **node:** install nvm 0.42.0 (was 0.40.5). nvm now refuses a download whose checksum
+  it cannot verify.
 
 ## [10.0.1] - 2026-12-02
 
