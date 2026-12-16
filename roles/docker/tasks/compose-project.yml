@@ -52,16 +52,19 @@
 
 - name: Write the secrets of Compose project {{ docker_compose_project.name }}
   ansible.builtin.copy:
-    content: "{{ item.content }}"
-    dest: "{{ docker_compose_project_dir }}/secrets/{{ item.name }}"
-    owner: "{{ item.owner | default('root') }}"
-    group: "{{ item.group | default('root') }}"
-    mode: "{{ item.mode | default('0400') }}"
-  loop: "{{ docker_compose_project.secrets | default([]) }}"
+    content: "{{ docker_compose_secret.content }}"
+    dest: "{{ docker_compose_project_dir }}/secrets/{{ item }}"
+    owner: "{{ docker_compose_secret.owner | default('root') }}"
+    group: "{{ docker_compose_secret.group | default('root') }}"
+    mode: "{{ docker_compose_secret.mode | default('0400') }}"
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ docker_compose_project.secrets | default([]) | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}"
+    index_var: docker_compose_secret_index
+  vars:
+    docker_compose_secret: "{{ docker_compose_project.secrets[docker_compose_secret_index] }}"
   register: docker_compose_secrets
-  no_log: true
+  diff: false
   when: docker_compose_project.state == 'present'
 
 - name: Find the secret files of Compose project {{ docker_compose_project.name }}
