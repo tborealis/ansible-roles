@@ -30,7 +30,7 @@ node_npm_version: ""
 node_yarn_enabled: false
 node_yarn_version: "1.22.22"
 node_pnpm_enabled: false
-node_pnpm_version: "11.13.1"
+node_pnpm_version: "12.29.0"
 
 node_global_packages: []
 node_npmrc: []

@@ -17,7 +17,7 @@ This role absorbed the removed `yarn` and `nvm` roles — see
 | `node_yarn_enabled` | `false` | Install Yarn classic globally via npm |
 | `node_yarn_version` | `"1.22.22"` | Exact Yarn classic version |
 | `node_pnpm_enabled` | `false` | Install pnpm globally via npm |
-| `node_pnpm_version` | `"11.13.1"` | Exact pnpm version |
+| `node_pnpm_version` | `"12.29.0"` | Exact pnpm version |
 | `node_global_packages` | `[]` | Global npm packages to install (`name` or `name@version`) |
 | `node_npmrc` | `[]` | npmrc entries; each item is `{template, dir, user}` |
 
