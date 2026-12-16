@@ -28,7 +28,7 @@ run when given a range or dist-tag. Disabling a manager does not uninstall it.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `node_n_version` | `"10.2.0"` | tj/n release to install |
+| `node_n_version` | `"12.0.0"` | tj/n release to install |
 | `node_n_checksum` | (matching sha256) | sha256 of `bin/n` at that tag; update together with `node_n_version` |
 | `node_n_versions` | `[]` | Node versions to cache; items are `{version, global_packages}` |
 | `node_n_prune` | `true` | Remove cached versions not listed in `node_n_versions` |
