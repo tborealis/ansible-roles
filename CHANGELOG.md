@@ -57,6 +57,15 @@ flagged with **BREAKING** and require a MAJOR version bump.
   role's explicit versions behave as before.
 - **node:** install nvm 0.42.0 (was 0.40.5). nvm now refuses a download whose checksum
   it cannot verify.
+- **meta:** lint and Molecule run on ansible-core 2.22.1 (was 2.21.5) and Molecule 26.12.0.
+  Deploy with ansible-core 2.22 too.
+
+### Fixed
+
+- **node:** nvm is cloned in full instead of shallow. From ansible-core 2.21.6 and in
+  2.22, the git module crashes re-running a shallow clone of a tag (`'NoneType' object has
+  no attribute 'startswith'`), so every converge after the first failed. Existing shallow
+  clones keep working without a re-clone. (#224 tracks going back to shallow.)
 
 ## [10.0.1] - 2026-12-02
 
