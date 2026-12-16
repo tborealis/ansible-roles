@@ -11,6 +11,8 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+## [11.0.0] - 2026-12-16
+
 ### Security
 
 - **gpg:** private keys and their passphrases no longer print on every run. The include
