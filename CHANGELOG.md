@@ -11,6 +11,8 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+## [11.0.1] - 2026-12-16
+
 ### Security
 
 - **apt_keys:** replaced the compromised Redis APT signing key (`5F4349D6BF53AA0C`,
