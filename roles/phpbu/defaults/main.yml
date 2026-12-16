@@ -1,7 +1,7 @@
 ---
 phpbu_enable: true
 
-phpbu_version: "6.0.33"
+phpbu_version: "6.0.34"
 
 phpbu_cron_enable: true
 # Five cron fields (minute, hour, day, month, weekday); daily at 02:30.

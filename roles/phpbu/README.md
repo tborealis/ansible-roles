@@ -14,7 +14,7 @@ itself, since the PHP version and configuration are site-specific.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `phpbu_enable` | `true` | Set to `false` to skip the role entirely |
-| `phpbu_version` | `6.0.33` | phpbu release to install; the phar and its XSD come from the GitHub release, and the phar's GPG signature is verified before install |
+| `phpbu_version` | `6.0.34` | phpbu release to install; the phar and its XSD come from the GitHub release, and the phar's GPG signature is verified before install |
 | `phpbu_cron_enable` | `true` | Install (or remove, when `false`) the backup cron entry |
 | `phpbu_cron_time` | `["30", "2", "*", "*", "*"]` | Five cron fields (minute, hour, day, month, weekday); daily at 02:30 |
 | `phpbu_log_dir` | `/var/log/phpbu` | Log directory |
