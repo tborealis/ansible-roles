@@ -32,6 +32,14 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ### Changed
 
+- **node:** **BREAKING** — install pnpm 12.29.0 (was 11.13.1). Projects that pnpm 12 runs
+  (those not pinning an older pnpm through `packageManager`) see its new behaviour: git
+  dependencies on GitHub, GitLab and Bitbucket resolve through canonical HTTPS URLs (reach
+  private ones over SSH with git's `url.<base>.insteadOf`); an unknown
+  `pnpm-workspace.yaml` setting fails a project that pins a matching pnpm;
+  `--frozen-lockfile false` is gone (use `--no-frozen-lockfile`); `pnpm add -g yarn`
+  installs current Yarn rather than Classic; and global commands under `sudo` are refused.
+  Pin `node_pnpm_version: "11.29.1"` to stay on pnpm 11.
 - **apache2:** the basic auth task shows each user name instead of
   `(item=(censored due to no_log))`; it loops over names instead of using `no_log`.
 - **mysql:** the user task shows `name@host` instead of a censored item. It stays
