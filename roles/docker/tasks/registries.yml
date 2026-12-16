@@ -9,11 +9,15 @@
 
 - name: Log in to registries
   community.docker.docker_login:
-    registry_url: "{{ item.registry }}"
-    username: "{{ item.username | default(omit) }}"
-    password: "{{ item.password | default(omit) }}"
-    state: "{{ item.state | default('present') }}"
-  loop: "{{ docker_registries }}"
+    registry_url: "{{ item }}"
+    username: "{{ docker_registry.username | default(omit) }}"
+    password: "{{ docker_registry.password | default(omit) }}"
+    state: "{{ docker_registry.state | default('present') }}"
+  # The result shows the whole item even with a label, so loop over registries.
+  loop: "{{ docker_registries | map(attribute='registry') }}"
   loop_control:
-    label: "{{ item.registry }}"
-  no_log: true
+    index_var: docker_registry_index
+  vars:
+    docker_registry: "{{ docker_registries[docker_registry_index] }}"
+  # The login result, printed from -v, can hold the registry's identity token.
+  no_log: "{{ ansible_verbosity >= 1 }}"

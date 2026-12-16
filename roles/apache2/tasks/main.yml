@@ -79,16 +79,16 @@
 - name: Create password
   community.general.htpasswd:
     path: /etc/apache2/htpassword
-    name: "{{ item.name }}"
-    password: "{{ item.password }}"
+    name: "{{ item }}"
+    password: "{{ apache2_basic_auth[apache2_basic_auth_index].password }}"
     owner: root
     group: www-data
     mode: "0640"
     state: present
-  no_log: true
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ apache2_basic_auth | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}"
-  with_items: "{{ apache2_basic_auth }}"
+    index_var: apache2_basic_auth_index
   notify: Restart apache2
 
 - name: Apply environment config

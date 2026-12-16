@@ -24,9 +24,11 @@
       with_items: "{{ gpg_user_config.private_keys }}"
       loop_control:
         loop_var: gpg_user_private_key
+        label: "{{ gpg_user_private_key.id }}"
 
     - name: Import public keys
       ansible.builtin.include_tasks: public_keys.yml
       with_items: "{{ gpg_user_config.public_keys }}"
       loop_control:
         loop_var: gpg_user_public_key
+        label: "{{ gpg_user_public_key.id }}"

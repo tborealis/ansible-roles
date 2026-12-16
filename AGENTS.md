@@ -28,6 +28,29 @@ Variables defined in roles must use the role name as a prefix:
   `loop_control.loop_var`) are fine in the *included* file's task names.
 - Use FQCNs for modules: `ansible.builtin.apt`, `community.general.locale_gen`
 
+### Secrets in loops
+
+`loop_control.label` only changes the `(item=…)` header: the whole `item` is still in
+the task result, which `assert` and `debug` print at default verbosity, every task prints
+at `-v`, and every failure prints. Never loop over items holding secrets (passwords,
+password hashes, keys, tokens, env values). Loop over a non-secret identifier and fetch
+the record by index instead, which keeps the identifier visible, unlike `no_log`:
+
+```yaml
+loop: "{{ nginx_basic_auth | map(attribute='path') }}"
+loop_control:
+  index_var: nginx_basic_auth_index
+vars:
+  nginx_basic_auth_entry: "{{ nginx_basic_auth[nginx_basic_auth_index] }}"
+```
+
+If the module itself prints the secret at some verbosity (its argument spec lacks
+`no_log`, or its result echoes a credential), keep the identifier loop and add
+`no_log: "{{ ansible_verbosity >= N }}"` for that level, as `mysql` and `docker` do.
+
+An `include_tasks` loop prints only its label, so it may loop over secret-bearing items,
+but it must set `loop_control.label`: without one the `included:` line prints the whole item.
+
 ### Ansible-lint Rules
 
 The project uses the `production` profile. Key rules enforced:

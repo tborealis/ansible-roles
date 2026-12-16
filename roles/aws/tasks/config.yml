@@ -1,11 +1,14 @@
 ---
 - name: "Assert credential keys are paired for {{ aws_user_config.user }}"
   ansible.builtin.assert:
-    that: (item.access_key_id is defined) == (item.secret_access_key is defined)
-    fail_msg: "Profile '{{ item.name }}' must set both access_key_id and secret_access_key or neither."
-  with_items: "{{ aws_user_config.profiles }}"
+    that: (aws_profile.access_key_id is defined) == (aws_profile.secret_access_key is defined)
+    fail_msg: "Profile '{{ item }}' must set both access_key_id and secret_access_key or neither."
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ aws_user_config.profiles | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}"
+    index_var: aws_profile_index
+  vars:
+    aws_profile: "{{ aws_user_config.profiles[aws_profile_index] }}"
 
 - name: "Per user config for {{ aws_user_config.user }}"
   become_user: "{{ aws_user_config.user }}"

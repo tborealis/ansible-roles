@@ -10,14 +10,16 @@
 
 - name: Install SSL private keys
   ansible.builtin.copy:
-    content: "{{ item.data | b64decode }}"
-    dest: "/etc/ssl/private/{{ item.name }}.key"
+    content: "{{ ssl_keys[ssl_key_index].data | b64decode }}"
+    dest: "/etc/ssl/private/{{ item }}.key"
     owner: root
     group: ssl-cert
     mode: "0640"
-  with_items: "{{ ssl_keys }}"
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ ssl_keys | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}.key"
+    index_var: ssl_key_index
+    label: "{{ item }}.key"
 
 - name: Install SSL certificates
   ansible.builtin.copy:

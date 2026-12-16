@@ -56,12 +56,16 @@
   become: true
   become_user: "{{ pgsql_become_user }}"
   community.postgresql.postgresql_user:
-    name: "{{ item.user }}"
-    password: "{{ item.password }}"
-    login_db: "{{ item.db | default(omit) }}"
-    priv: "{{ item.priv | default(omit) }}"
-  no_log: true
-  with_items: "{{ pgsql_users }}"
+    name: "{{ item }}"
+    password: "{{ pgsql_user.password }}"
+    login_db: "{{ pgsql_user.db | default(omit) }}"
+    priv: "{{ pgsql_user.priv | default(omit) }}"
+  # The result shows the whole item even with a label, so loop over names.
+  loop: "{{ pgsql_users | map(attribute='user') }}"
+  loop_control:
+    index_var: pgsql_user_index
+  vars:
+    pgsql_user: "{{ pgsql_users[pgsql_user_index] }}"
 
 - name: Create schemas
   become: true

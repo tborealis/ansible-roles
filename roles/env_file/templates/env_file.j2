@@ -2,7 +2,7 @@
 # {{ ansible_managed }}
 #
 
-{% set prefix = 'export ' if item.export | default(false) else '' %}
-{% for name, value in item.vars.items() %}
+{% set prefix = 'export ' if env_file_entry.export | default(false) else '' %}
+{% for name, value in env_file_entry.vars.items() %}
 {{ prefix }}{{ name }}={{ value | quote }}
 {% endfor %}

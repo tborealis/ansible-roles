@@ -113,27 +113,31 @@
     - ssh-users
     - "{{ base_ssh_extra_user_groups }}"
 
+# The result shows the whole item even with a label, and a user's item holds
+# its password hash, so these loops run over names.
 - name: Create users
   ansible.builtin.user:
-    name: "{{ item.name }}"
-    password: "{{ item.password }}"
+    name: "{{ item }}"
+    password: "{{ base_user.password }}"
     append: true
-    groups: "{{ item.groups }}"
-    shell: "{{ item.shell | default('/bin/bash') }}"
-  with_items:
-    - "{{ base_default_users }}"
-    - "{{ base_users }}"
+    groups: "{{ base_user.groups }}"
+    shell: "{{ base_user.shell | default('/bin/bash') }}"
+  loop: "{{ (base_default_users + base_users) | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}"
+    index_var: base_user_index
+  vars:
+    base_user: "{{ (base_default_users + base_users)[base_user_index] }}"
 
 - name: Assign authorized keys
   ansible.posix.authorized_key:
-    user: "{{ item.name }}"
-    key: "{% for key in item.authorized_keys %}{{ lookup('file', key) }}\n{% endfor %}"
+    user: "{{ item }}"
+    key: "{% for key in base_user.authorized_keys %}{{ lookup('file', key) }}\n{% endfor %}"
     exclusive: true
-  with_items: "{{ base_default_users + base_users }}"
+  loop: "{{ (base_default_users + base_users) | map(attribute='name') }}"
   loop_control:
-    label: "{{ item.name }}"
+    index_var: base_user_index
+  vars:
+    base_user: "{{ (base_default_users + base_users)[base_user_index] }}"
 
 # The removal runs as a handler, like the sshd reload, so a first provision
 # connected as root keeps its session until the end of the play.

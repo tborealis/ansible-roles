@@ -2,10 +2,13 @@
 - name: Create env files
   ansible.builtin.template:
     src: env_file.j2
-    dest: "{{ item.file }}"
-    owner: "{{ item.owner }}"
-    group: "{{ item.group | default(item.owner) }}"
-    mode: "{{ item.mode | default('0644') }}"
-  with_items: "{{ env_file_list }}"
+    dest: "{{ item }}"
+    owner: "{{ env_file_entry.owner }}"
+    group: "{{ env_file_entry.group | default(env_file_entry.owner) }}"
+    mode: "{{ env_file_entry.mode | default('0644') }}"
+  # The result shows the whole item even with a label, so loop over paths.
+  loop: "{{ env_file_list | map(attribute='file') }}"
   loop_control:
-    label: "{{ item.file }}"
+    index_var: env_file_index
+  vars:
+    env_file_entry: "{{ env_file_list[env_file_index] }}"
