@@ -1,9 +1,9 @@
 ---
-mailpit_version: 1.34.0
+mailpit_version: 1.35.1
 # Upstream publishes no checksum manifest; these are pinned from the release
 # tarballs. Update both when bumping mailpit_version (see README).
 mailpit_checksums:
-  amd64: "sha256:af236b42f171b1c74f0ac5ff444f44d36f2f2ecc0134f5a2f1d4e307e56a0d2c"
-  arm64: "sha256:179f3fe9642edb3a123edc613003e45641869c5b2728c2076c7bef1c3e09dd01"
+  amd64: "sha256:f4c0d62fcb32faa9747037990dc7667a255224055c9ed482511448fd85e94e20"
+  arm64: "sha256:50d1fbf5d9bb63c0eb283ec6061ae3bbe22ad37ec18115687303355514730874"
 mailpit_install_dir: /opt/mailpit
 mailpit_user: mailpit
