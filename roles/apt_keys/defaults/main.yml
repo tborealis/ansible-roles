@@ -34,7 +34,7 @@ apt_keys_keyrings:
   - name: redis
     src: redis-archive-keyring.gpg
     dest: /etc/apt/keyrings/redis-archive-keyring.gpg
-    url: https://packages.redis.io/gpg
+    url: https://packages.redis.io/keys/deb
     repo:
       uris: https://packages.redis.io/deb
       suites: "{release}"
