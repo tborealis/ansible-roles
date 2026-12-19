@@ -26,7 +26,6 @@
     - name: Create user
       ansible.builtin.user:
         name: phpbu
-        password: "*"
         system: true
         shell: /bin/false
 

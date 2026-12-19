@@ -63,5 +63,11 @@
         shell: /bin/bash
         authorized_keys:
           - "{{ base_molecule_deploy_key_file }}"
+      - name: molecule-keyonly
+        password: "*"
+        groups:
+          - ssh-users
+        authorized_keys:
+          - "{{ base_molecule_deploy_key_file }}"
   roles:
     - role: tborealis.roles.base
