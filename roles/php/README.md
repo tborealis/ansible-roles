@@ -64,7 +64,7 @@ release is 3.6.0 alpha, which is what Sury ships.
 | `php_new_relic` | `false` | Install the New Relic PHP agent |
 | `php_remove_other_versions` | `true` | Stop, purge and remove config of other installed PHP versions |
 | `php_unattended_upgrades` | `true` | Let unattended-upgrades install updates from the Sury PHP repository |
-| `php_extensions` | `[]` | Extension names (e.g. `[curl, mbstring]`), installed as `php<version>-<name>` |
+| `php_extensions` | `[]` | Extension names (e.g. `[curl, mbstring]`), installed as `php<version>-<name>`; OPcache is built in from PHP 8.5, so listing `opcache` there fails the run |
 | `php_date_timezone` | `Europe/London` | `date.timezone` for both SAPIs |
 | `php_error_reporting` | `E_ALL & ~E_DEPRECATED` | `error_reporting` for both SAPIs |
 | `php_display_errors` | `false` | `display_errors` for both SAPIs |

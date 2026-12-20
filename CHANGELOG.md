@@ -16,6 +16,12 @@ flagged with **BREAKING** and require a MAJOR version bump.
 - **php:** PHP 8.6 support. New Relic has no 8.6 agent yet, and the only Xdebug
   release for 8.6 is 3.6.0 alpha.
 
+### Changed
+
+- **php:** listing `opcache` in `php_extensions` on PHP 8.5 or later now fails early,
+  saying OPcache is built in. Before, the apt install failed: there is no
+  `php8.5-opcache` or `php8.6-opcache` package.
+
 ## [11.0.1] - 2026-12-16
 
 ### Security

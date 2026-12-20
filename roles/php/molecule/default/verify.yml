@@ -341,3 +341,23 @@
       ansible.builtin.command: >-
         php -r 'exit(extension_loaded("newrelic") ? 0 : 1);'
       changed_when: false
+
+    # --- preflight checks ----------------------------------------------------
+    - name: Check the role rejects opcache as an extension on PHP 8.5 or later
+      when: php_test_version is version('8.5', '>=')
+      block:
+        - name: Run the role with opcache in php_extensions
+          ansible.builtin.include_role:
+            name: tborealis.roles.php
+          vars:
+            php_version: "{{ php_test_version }}"
+            php_extensions: [opcache]
+
+        - name: Fail because the role accepted opcache
+          ansible.builtin.fail:
+            msg: The role accepted opcache in php_extensions on PHP {{ php_test_version }}.
+      rescue:
+        - name: Assert the role stopped at the opcache check
+          ansible.builtin.assert:
+            that:
+              - ansible_failed_result.msg is search('OPcache is built into PHP')

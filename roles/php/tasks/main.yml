@@ -8,6 +8,14 @@
       php_version must be set to a PHP version the role supports
       ({{ php_supported_versions | join(', ') }}).
 
+- name: Assert opcache is not listed as an extension on PHP 8.5 or later
+  ansible.builtin.assert:
+    that:
+      - php_version | string is version('8.5', '<') or 'opcache' not in php_extensions
+    fail_msg: >-
+      OPcache is built into PHP {{ php_version }} and has no php{{ php_version }}-opcache
+      package; remove opcache from php_extensions.
+
 - name: Configure the Sury PHP repository
   ansible.builtin.import_tasks: repo.yml
 
