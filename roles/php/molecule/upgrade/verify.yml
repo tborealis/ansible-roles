@@ -49,6 +49,17 @@
         that:
           - "'memory_limit => 96M => 96M' in php_upgrade_verify_fpm_info.stdout"
           - "'date.timezone => Pacific/Auckland => Pacific/Auckland' in php_upgrade_verify_fpm_info.stdout"
+          - "'session.upload_progress.enabled => Off => Off' in php_upgrade_verify_fpm_info.stdout"
+
+    - name: Dump the CLI configuration
+      ansible.builtin.command: php -i
+      register: php_upgrade_verify_cli_info
+      changed_when: false
+
+    - name: Assert session upload progress is off in the CLI
+      ansible.builtin.assert:
+        that:
+          - "'session.upload_progress.enabled => Off => Off' in php_upgrade_verify_cli_info.stdout"
 
     # --- version-bump path (bookworm) ----------------------------------------
     - name: Verify the old PHP version was removed

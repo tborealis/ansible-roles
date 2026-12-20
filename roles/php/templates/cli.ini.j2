@@ -8,6 +8,7 @@ display_errors = {{ 'On' if php_display_errors else 'Off' }}
 display_startup_errors = {{ 'On' if php_display_startup_errors else 'Off' }}
 mysqlnd.collect_statistics = {{ 'On' if php_mysqlnd_collect_statistics else 'Off' }}
 error_log = {{ php_cli_error_log }}
+session.upload_progress.enabled = Off
 {% if php_cli_xdebug %}
 
 xdebug.mode = {{ php_xdebug_mode }}

@@ -91,7 +91,7 @@ release is 3.6.0 alpha, which is what Sury ships.
 | `php_fpm_session_cookie_httponly` | `true` | `session.cookie_httponly` |
 | `php_fpm_session_cookie_secure` | `true` | `session.cookie_secure`: the session cookie is only sent over HTTPS; set `false` for sites served over plain HTTP |
 | `php_fpm_session_cookie_samesite` | `Lax` | `session.cookie_samesite` (`Lax`, `Strict` or `None`; `""` leaves it unset) |
-| `php_fpm_session_upload_progress_enabled` | `false` | `session.upload_progress.enabled`; off by default as PHP advises for CVE-2026-109619 and CVE-2026-115560 |
+| `php_fpm_session_upload_progress_enabled` | `false` | `session.upload_progress.enabled`; off by default as PHP advises for CVE-2026-109619 and CVE-2026-115560 (the CLI drop-in always turns it off) |
 | `php_fpm_opcache_preload` | `""` | `opcache.preload` script path (e.g. a Symfony `config/preload.php`); empty disables preloading |
 | `php_fpm_opcache_preload_user` | `www-data` | `opcache.preload_user`, rendered with `opcache.preload` |
 | `php_fpm_opcache_interned_strings_buffer` | `16` | `opcache.interned_strings_buffer` (stock: 8) |

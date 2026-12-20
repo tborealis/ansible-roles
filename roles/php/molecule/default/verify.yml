@@ -46,6 +46,16 @@
           - php_verify_cli_ini.stdout_lines[2] == '/var/log/php-cli-molecule.log'
           - php_verify_cli_ini.stdout_lines[3] == '16'
 
+    - name: Dump the CLI configuration
+      ansible.builtin.command: php -i
+      register: php_verify_cli_info
+      changed_when: false
+
+    - name: Assert session upload progress is off in the CLI
+      ansible.builtin.assert:
+        that:
+          - "'session.upload_progress.enabled => Off => Off' in php_verify_cli_info.stdout"
+
     - name: Check the curl extension is loaded in the CLI
       ansible.builtin.command: >-
         php -r 'exit(extension_loaded("curl") ? 0 : 1);'

@@ -25,6 +25,11 @@ flagged with **BREAKING** and require a MAJOR version bump.
   saying OPcache is built in. Before, the apt install failed: there is no
   `php8.5-opcache` or `php8.6-opcache` package.
 
+### Security
+
+- **php:** session upload progress is now off in the CLI drop-in as well as FPM, so it is
+  off in both SAPIs on every supported version, whatever PHP's built-in default.
+
 ### Fixed
 
 - **php:** a `php_version` bump on a host running the New Relic agent left the new
