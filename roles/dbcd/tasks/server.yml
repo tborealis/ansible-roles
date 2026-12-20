@@ -19,7 +19,6 @@
 - name: "Create user"
   ansible.builtin.user:
     name: "{{ dbcd_server_user }}"
-    password: "*"
     append: true
     groups: ssh-users
     shell: /bin/dash

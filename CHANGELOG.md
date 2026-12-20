@@ -11,6 +11,16 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Fixed
+
+- **base:** a user with `password: '*'` or `'!'` no longer masks every `*` in the rest
+  of the run's output as `$REDACTED$` under ansible-core 2.22, which registers every
+  `password` value as a secret (ansible/ansible#87893). The marker is no longer passed to
+  the `user` module, so an existing account keeps its password, and a new one is created
+  locked (`!`, not `*`). Key-only SSH logins work the same.
+- **phpbu:** **dbcd:** the service users are created without the `'*'` password, for the
+  same reason. New accounts are locked (`!`), and existing ones are unchanged.
+
 ## [11.0.1] - 2026-12-16
 
 ### Security
