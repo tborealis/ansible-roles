@@ -61,9 +61,9 @@
         that:
           - "'session.upload_progress.enabled => Off => Off' in php_upgrade_verify_cli_info.stdout"
 
-    # --- version-bump path (bookworm) ----------------------------------------
+    # --- version-bump path (trixie) -------------------------------------------
     - name: Verify the old PHP version was removed
-      when: ansible_facts['distribution_release'] == 'bookworm'
+      when: php_test_version != php_test_old_version
       block:
         - name: Gather package facts
           ansible.builtin.package_facts:
@@ -85,9 +85,9 @@
           register: php_upgrade_verify_old_etc
           failed_when: php_upgrade_verify_old_etc.stat.exists
 
-    # --- same-version migration path (trixie) --------------------------------
+    # --- same-version migration path (bookworm) ------------------------------
     - name: Verify the stock config was restored
-      when: ansible_facts['distribution_release'] == 'trixie'
+      when: php_test_version == php_test_old_version
       block:
         - name: Read the FPM php.ini
           ansible.builtin.slurp:
@@ -110,7 +110,7 @@
             that:
               - "'Ansible managed' not in php_upgrade_verify_cli_ini.content | b64decode"
 
-    # --- New Relic on a PHP version the agent has no build for (bookworm) -----
+    # --- New Relic on a PHP version the agent has no build for (trixie) -------
     - name: Check the role stops before enabling New Relic on PHP {{ php_test_version }}
       when: php_test_version == '8.6'
       block:
