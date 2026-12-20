@@ -111,6 +111,17 @@
           - "'molecule-deploy' in ansible_facts.getent_group['ssh-users'][2].split(',')"
           - "'molecule-admin' in ansible_facts.getent_group['sudo'][2].split(',')"
           - "'molecule-deploy' in ansible_facts.getent_group['sftp-users'][2].split(',')"
+          - "'molecule-keyonly' in ansible_facts.getent_group['ssh-users'][2].split(',')"
+
+    - name: Read the key-only user's shadow entry
+      ansible.builtin.getent:
+        database: shadow
+        key: molecule-keyonly
+
+    - name: Assert the key-only user was created locked, not with the '*' marker
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.getent_shadow['molecule-keyonly'][0] == '!'
 
     - name: Stat the removed cloud-init user's home
       ansible.builtin.stat:
@@ -218,12 +229,13 @@
         src: /var/tmp/molecule-ssh-probe.pub
       register: base_verify_probe_pubkey
 
-    - name: Authorize the throwaway key for the admin user and root
+    - name: Authorize the throwaway key for the admin and key-only users and root
       ansible.posix.authorized_key:
         user: "{{ item }}"
         key: "{{ base_verify_probe_pubkey.content | b64decode }}"
       loop:
         - molecule-admin
+        - molecule-keyonly
         - root
 
     - name: Log in over SSH as the admin user
@@ -232,6 +244,14 @@
         -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
         molecule-admin@127.0.0.1 id -un
       register: base_verify_ssh_admin
+      changed_when: false
+
+    - name: Log in over SSH as the locked key-only user
+      ansible.builtin.command: >-
+        ssh -i /var/tmp/molecule-ssh-probe -o BatchMode=yes -o IdentitiesOnly=yes
+        -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR
+        molecule-keyonly@127.0.0.1 id -un
+      register: base_verify_ssh_keyonly
       changed_when: false
 
     - name: Attempt to log in over SSH as root
@@ -243,12 +263,13 @@
       changed_when: false
       failed_when: false
 
-    - name: Assert the admin can log in and root login follows the configured value
+    - name: Assert the admin and key-only users can log in and root login follows the configured value
       vars:
         base_verify_root_allowed: "{{ ansible_facts['distribution_release'] == 'bookworm' }}"
       ansible.builtin.assert:
         that:
           - base_verify_ssh_admin.stdout == 'molecule-admin'
+          - base_verify_ssh_keyonly.stdout == 'molecule-keyonly'
           - >-
             (base_verify_ssh_root.rc == 0 and base_verify_ssh_root.stdout == 'root')
             if base_verify_root_allowed else

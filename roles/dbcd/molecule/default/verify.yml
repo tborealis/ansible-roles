@@ -38,7 +38,7 @@
     - name: Assert dbcd user cannot log in with a password
       ansible.builtin.assert:
         that:
-          - ansible_facts.getent_shadow[dbcd_verify_server_user][0] == '*'
+          - ansible_facts.getent_shadow[dbcd_verify_server_user][0] == '!'
 
     - name: Stat data directory
       ansible.builtin.stat:

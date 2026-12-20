@@ -10,7 +10,6 @@
     - name: Create consumer user
       ansible.builtin.user:
         name: "{{ dbcd_molecule_consumer_user }}"
-        password: "*"
         shell: /bin/bash
 
     # On real hosts the base role's authorized_key task creates ~/.ssh;

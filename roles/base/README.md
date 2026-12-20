@@ -72,8 +72,8 @@ The role installs `unattended-upgrades` and `needrestart`:
 | `base_system_packages` | `[]` | Additional packages to install |
 | `base_dns_primary_nameserver` | `1.1.1.1` | Primary DNS server |
 | `base_dns_secondary_nameserver` | `1.0.0.1` | Secondary DNS server |
-| `base_default_users` | `[]` | Default users to create |
-| `base_users` | `[]` | Additional users to create |
+| `base_default_users` | `[]` | Default users to create: `name`, `password` (a crypt hash, or `'*'`/`'!'` for a key-only user, which leaves an existing password unchanged and creates a new account locked), `groups`, `authorized_keys` (public key files) and `shell` (default `/bin/bash`) |
+| `base_users` | `[]` | Additional users to create; same fields as `base_default_users` |
 | `base_local_hostnames` | `[]` | Local hostname entries |
 | `base_known_hosts` | `[]` | SSH known hosts entries |
 | `base_ssh_extra_user_groups` | `[]` | Extra groups for SSH users |

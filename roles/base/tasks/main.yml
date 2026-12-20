@@ -115,10 +115,13 @@
 
 # The result shows the whole item even with a label, and a user's item holds
 # its password hash, so these loops run over names.
+# The lock markers are left out: ansible-core 2.22 registers every `password`
+# value as a secret, and a registered '*' masks every asterisk in the run's
+# output (ansible/ansible#87893). useradd creates the account locked ('!').
 - name: Create users
   ansible.builtin.user:
     name: "{{ item }}"
-    password: "{{ base_user.password }}"
+    password: "{{ omit if base_user.password in ['*', '!'] else base_user.password }}"
     append: true
     groups: "{{ base_user.groups }}"
     shell: "{{ base_user.shell | default('/bin/bash') }}"
