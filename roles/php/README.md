@@ -51,13 +51,14 @@ Debian's `sessionclean` timer does not see pool-level save paths.
 
 The xdebug package is installed when either switch is on, but the module is
 left disabled; `/usr/local/bin/xdebug-enable` and `xdebug-disable` toggle it
-at runtime. Re-running the role disables it again.
+at runtime. Re-running the role disables it again. On PHP 8.6 the only Xdebug
+release is 3.6.0 alpha, which is what Sury ships.
 
 ## Role Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `php_version` | — (required) | PHP version to install; must be one the role supports (8.2–8.5) |
+| `php_version` | — (required) | PHP version to install; must be one the role supports (8.2–8.6) |
 | `php_fpm` | `true` | Install and manage PHP-FPM |
 | `php_composer` | `true` | Install Composer |
 | `php_new_relic` | `false` | Install the New Relic PHP agent |

@@ -11,6 +11,11 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Added
+
+- **php:** PHP 8.6 support. New Relic has no 8.6 agent yet, and the only Xdebug
+  release for 8.6 is 3.6.0 alpha.
+
 ## [11.0.1] - 2026-12-16
 
 ### Security
