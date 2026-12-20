@@ -74,9 +74,11 @@ release is 3.6.0 alpha, which is what Sury ships.
 | `php_cli_extra_ini` | `{}` | Extra CLI ini directives, rendered verbatim into the drop-in |
 | `php_fpm_expose_php` | `false` | `expose_php` (FPM) |
 | `php_fpm_memory_limit` | `64M` | `memory_limit` (FPM) |
+| `php_fpm_max_memory_limit` | `""` | `max_memory_limit` (FPM, PHP 8.5+, ignored on older versions): a ceiling app code cannot raise `memory_limit` past with `ini_set`; keep it at or above `php_fpm_memory_limit`. `""` leaves it unset |
 | `php_fpm_max_execution_time` | `30` | `max_execution_time` (FPM) |
 | `php_fpm_post_max_size` | `8M` | `post_max_size` (FPM) |
 | `php_fpm_upload_max_filesize` | `8M` | `upload_max_filesize` (FPM) |
+| `php_fpm_max_input_vars` | `1000` | `max_input_vars` (FPM): the most request variables PHP parses per request, which large forms can exceed |
 | `php_fpm_realpath_cache_size` | `16M` | `realpath_cache_size` (FPM) |
 | `php_fpm_realpath_cache_ttl` | `120` | `realpath_cache_ttl` (FPM) |
 | `php_fpm_zend_exception_ignore_args` | `true` | `zend.exception_ignore_args` (FPM) |

@@ -15,6 +15,9 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 - **php:** PHP 8.6 support. New Relic has no 8.6 agent yet, and the only Xdebug
   release for 8.6 is 3.6.0 alpha.
+- **php:** `php_fpm_max_memory_limit` (PHP 8.5+), a ceiling app code cannot raise
+  `memory_limit` past with `ini_set`, unset by default; and `php_fpm_max_input_vars`
+  (default 1000, PHP's own).
 
 ### Changed
 

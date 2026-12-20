@@ -30,9 +30,13 @@ php_cli_extra_ini: {}
 # FPM-only tuning
 php_fpm_expose_php: false
 php_fpm_memory_limit: 64M
+# Ceiling that ini_set() cannot raise memory_limit past (PHP 8.5+, ignored on
+# older versions); "" leaves it unset.
+php_fpm_max_memory_limit: ""
 php_fpm_max_execution_time: 30
 php_fpm_post_max_size: 8M
 php_fpm_upload_max_filesize: 8M
+php_fpm_max_input_vars: 1000
 php_fpm_realpath_cache_size: 16M
 php_fpm_realpath_cache_ttl: 120
 php_fpm_zend_exception_ignore_args: true
