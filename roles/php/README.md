@@ -51,19 +51,20 @@ Debian's `sessionclean` timer does not see pool-level save paths.
 
 The xdebug package is installed when either switch is on, but the module is
 left disabled; `/usr/local/bin/xdebug-enable` and `xdebug-disable` toggle it
-at runtime. Re-running the role disables it again.
+at runtime. Re-running the role disables it again. On PHP 8.6 the only Xdebug
+release is 3.6.0 alpha, which is what Sury ships.
 
 ## Role Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `php_version` | — (required) | PHP version to install; must be one the role supports (8.2–8.5) |
+| `php_version` | — (required) | PHP version to install; must be one the role supports (8.2–8.6) |
 | `php_fpm` | `true` | Install and manage PHP-FPM |
 | `php_composer` | `true` | Install Composer |
-| `php_new_relic` | `false` | Install the New Relic PHP agent |
+| `php_new_relic` | `false` | Install the New Relic PHP agent; the run fails if the agent has no build for `php_version` (none for 8.6 yet) |
 | `php_remove_other_versions` | `true` | Stop, purge and remove config of other installed PHP versions |
 | `php_unattended_upgrades` | `true` | Let unattended-upgrades install updates from the Sury PHP repository |
-| `php_extensions` | `[]` | Extension names (e.g. `[curl, mbstring]`), installed as `php<version>-<name>` |
+| `php_extensions` | `[]` | Extension names (e.g. `[curl, mbstring]`), installed as `php<version>-<name>`; OPcache is built in from PHP 8.5, so listing `opcache` there fails the run |
 | `php_date_timezone` | `Europe/London` | `date.timezone` for both SAPIs |
 | `php_error_reporting` | `E_ALL & ~E_DEPRECATED` | `error_reporting` for both SAPIs |
 | `php_display_errors` | `false` | `display_errors` for both SAPIs |
@@ -73,9 +74,11 @@ at runtime. Re-running the role disables it again.
 | `php_cli_extra_ini` | `{}` | Extra CLI ini directives, rendered verbatim into the drop-in |
 | `php_fpm_expose_php` | `false` | `expose_php` (FPM) |
 | `php_fpm_memory_limit` | `64M` | `memory_limit` (FPM) |
+| `php_fpm_max_memory_limit` | `""` | `max_memory_limit` (FPM, PHP 8.5+, ignored on older versions): a ceiling app code cannot raise `memory_limit` past with `ini_set`; keep it at or above `php_fpm_memory_limit`. `""` leaves it unset |
 | `php_fpm_max_execution_time` | `30` | `max_execution_time` (FPM) |
 | `php_fpm_post_max_size` | `8M` | `post_max_size` (FPM) |
 | `php_fpm_upload_max_filesize` | `8M` | `upload_max_filesize` (FPM) |
+| `php_fpm_max_input_vars` | `1000` | `max_input_vars` (FPM): the most request variables PHP parses per request, which large forms can exceed |
 | `php_fpm_realpath_cache_size` | `16M` | `realpath_cache_size` (FPM) |
 | `php_fpm_realpath_cache_ttl` | `120` | `realpath_cache_ttl` (FPM) |
 | `php_fpm_zend_exception_ignore_args` | `true` | `zend.exception_ignore_args` (FPM) |
@@ -90,7 +93,7 @@ at runtime. Re-running the role disables it again.
 | `php_fpm_session_cookie_httponly` | `true` | `session.cookie_httponly` |
 | `php_fpm_session_cookie_secure` | `true` | `session.cookie_secure`: the session cookie is only sent over HTTPS; set `false` for sites served over plain HTTP |
 | `php_fpm_session_cookie_samesite` | `Lax` | `session.cookie_samesite` (`Lax`, `Strict` or `None`; `""` leaves it unset) |
-| `php_fpm_session_upload_progress_enabled` | `false` | `session.upload_progress.enabled`; off by default as PHP advises for CVE-2026-109619 and CVE-2026-115560 |
+| `php_fpm_session_upload_progress_enabled` | `false` | `session.upload_progress.enabled`; off by default as PHP advises for CVE-2026-109619 and CVE-2026-115560 (the CLI drop-in always turns it off) |
 | `php_fpm_opcache_preload` | `""` | `opcache.preload` script path (e.g. a Symfony `config/preload.php`); empty disables preloading |
 | `php_fpm_opcache_preload_user` | `www-data` | `opcache.preload_user`, rendered with `opcache.preload` |
 | `php_fpm_opcache_interned_strings_buffer` | `16` | `opcache.interned_strings_buffer` (stock: 8) |

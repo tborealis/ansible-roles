@@ -12,6 +12,8 @@
     php_cli_extra_ini:
       precision: 16
     php_fpm_memory_limit: 96M
+    php_fpm_max_memory_limit: 256M
+    php_fpm_max_input_vars: 3000
     php_fpm_max_execution_time: 45
     php_fpm_post_max_size: 16M
     php_fpm_upload_max_filesize: 12M
@@ -21,7 +23,7 @@
     php_fpm_opcache_jit_buffer_size: 64M
     php_fpm_opcache_file_cache_dir: "{{ php_test_opcache_file_cache_dir }}"
     php_fpm_extra_ini:
-      max_input_vars: 3000
+      max_input_nesting_level: 32
     php_extensions:
       - curl
     php_cli_xdebug: true

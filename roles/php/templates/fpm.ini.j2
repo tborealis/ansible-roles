@@ -10,9 +10,13 @@ mysqlnd.collect_statistics = {{ 'On' if php_mysqlnd_collect_statistics else 'Off
 
 expose_php = {{ 'On' if php_fpm_expose_php else 'Off' }}
 memory_limit = {{ php_fpm_memory_limit }}
+{% if php_fpm_max_memory_limit | string | length > 0 and php_version | string is version('8.5', '>=') %}
+max_memory_limit = {{ php_fpm_max_memory_limit }}
+{% endif %}
 max_execution_time = {{ php_fpm_max_execution_time }}
 post_max_size = {{ php_fpm_post_max_size }}
 upload_max_filesize = {{ php_fpm_upload_max_filesize }}
+max_input_vars = {{ php_fpm_max_input_vars }}
 realpath_cache_size = {{ php_fpm_realpath_cache_size }}
 realpath_cache_ttl = {{ php_fpm_realpath_cache_ttl }}
 zend.exception_ignore_args = {{ 'On' if php_fpm_zend_exception_ignore_args else 'Off' }}

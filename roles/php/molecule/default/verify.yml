@@ -46,6 +46,16 @@
           - php_verify_cli_ini.stdout_lines[2] == '/var/log/php-cli-molecule.log'
           - php_verify_cli_ini.stdout_lines[3] == '16'
 
+    - name: Dump the CLI configuration
+      ansible.builtin.command: php -i
+      register: php_verify_cli_info
+      changed_when: false
+
+    - name: Assert session upload progress is off in the CLI
+      ansible.builtin.assert:
+        that:
+          - "'session.upload_progress.enabled => Off => Off' in php_verify_cli_info.stdout"
+
     - name: Check the curl extension is loaded in the CLI
       ansible.builtin.command: >-
         php -r 'exit(extension_loaded("curl") ? 0 : 1);'
@@ -140,6 +150,7 @@
           - "'upload_max_filesize => 12M => 12M' in php_verify_fpm_info.stdout"
           - "'expose_php => Off => Off' in php_verify_fpm_info.stdout"
           - "'max_input_vars => 3000 => 3000' in php_verify_fpm_info.stdout"
+          - "'max_input_nesting_level => 32 => 32' in php_verify_fpm_info.stdout"
           - "'session.save_path => /var/lib/php/sessions => /var/lib/php/sessions' in php_verify_fpm_info.stdout"
           - "'session.use_strict_mode => On => On' in php_verify_fpm_info.stdout"
           - "'session.cookie_httponly => On => On' in php_verify_fpm_info.stdout"
@@ -151,6 +162,15 @@
           - "'opcache.interned_strings_buffer => 24 => 24' in php_verify_fpm_info.stdout"
           - "'opcache.jit_buffer_size => 64M => 64M' in php_verify_fpm_info.stdout"
           - "'opcache.file_cache => ' ~ php_test_opcache_file_cache_dir in php_verify_fpm_info.stdout"
+
+    # max_memory_limit only exists from PHP 8.5, so bookworm's 8.3 must not get it.
+    - name: Assert max_memory_limit is set only on PHP 8.5 or later
+      ansible.builtin.assert:
+        that:
+          - >-
+            ('max_memory_limit => 256M => 256M' in php_verify_fpm_info.stdout)
+            if php_test_version is version('8.5', '>=') else
+            ('max_memory_limit' not in php_verify_fpm_info.stdout)
 
     - name: Check the stock FPM php.ini is not managed by Ansible
       ansible.builtin.command: grep -q "Ansible managed" /etc/php/{{ php_test_version }}/fpm/php.ini
@@ -341,3 +361,23 @@
       ansible.builtin.command: >-
         php -r 'exit(extension_loaded("newrelic") ? 0 : 1);'
       changed_when: false
+
+    # --- preflight checks ----------------------------------------------------
+    - name: Check the role rejects opcache as an extension on PHP 8.5 or later
+      when: php_test_version is version('8.5', '>=')
+      block:
+        - name: Run the role with opcache in php_extensions
+          ansible.builtin.include_role:
+            name: tborealis.roles.php
+          vars:
+            php_version: "{{ php_test_version }}"
+            php_extensions: [opcache]
+
+        - name: Fail because the role accepted opcache
+          ansible.builtin.fail:
+            msg: The role accepted opcache in php_extensions on PHP {{ php_test_version }}.
+      rescue:
+        - name: Assert the role stopped at the opcache check
+          ansible.builtin.assert:
+            that:
+              - ansible_failed_result.msg is search('OPcache is built into PHP')

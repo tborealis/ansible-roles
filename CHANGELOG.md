@@ -11,8 +11,34 @@ flagged with **BREAKING** and require a MAJOR version bump.
 
 ## [Unreleased]
 
+### Added
+
+- **php:** PHP 8.6 support. New Relic has no 8.6 agent yet, and the only Xdebug
+  release for 8.6 is 3.6.0 alpha.
+- **php:** `php_fpm_max_memory_limit` (PHP 8.5+), a ceiling app code cannot raise
+  `memory_limit` past with `ini_set`, unset by default; and `php_fpm_max_input_vars`
+  (default 1000, PHP's own).
+
+### Changed
+
+- **php:** with `php_new_relic` on, the role stops before enabling the agent when it has
+  no build for `php_version` (true of 8.6 today), instead of enabling a module PHP
+  cannot load.
+- **php:** listing `opcache` in `php_extensions` on PHP 8.5 or later now fails early,
+  saying OPcache is built in. Before, the apt install failed: there is no
+  `php8.5-opcache` or `php8.6-opcache` package.
+
+### Security
+
+- **php:** session upload progress is now off in the CLI drop-in as well as FPM, so it is
+  off in both SAPIs on every supported version, whatever PHP's built-in default.
+
 ### Fixed
 
+- **php:** a `php_version` bump on a host running the New Relic agent left the new
+  version without the agent module, so PHP warned at every start that `newrelic.so`
+  could not load and nothing reported. The role now installs the agent into the
+  configured version.
 - **base:** a user with `password: '*'` or `'!'` no longer masks every `*` in the rest
   of the run's output as `$REDACTED$` under ansible-core 2.22, which registers every
   `password` value as a secret (ansible/ansible#87893). The marker is no longer passed to
