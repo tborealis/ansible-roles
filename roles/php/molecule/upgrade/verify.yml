@@ -98,3 +98,39 @@
           ansible.builtin.assert:
             that:
               - "'Ansible managed' not in php_upgrade_verify_cli_ini.content | b64decode"
+
+    # --- New Relic on a PHP version the agent has no build for (bookworm) -----
+    - name: Check the role stops before enabling New Relic on PHP {{ php_test_version }}
+      when: php_test_version == '8.6'
+      block:
+        - name: Run the role with New Relic on
+          ansible.builtin.include_role:
+            name: tborealis.roles.php
+          vars:
+            php_version: "{{ php_test_version }}"
+            php_composer: false
+            php_new_relic: true
+            php_newrelic_key: "0123456789abcdef0123456789abcdefdeadbeef"
+            php_newrelic_appname: Molecule Upgrade App
+            php_fpm_pools:
+              - src: molecule.conf.j2
+                dest: molecule.conf
+
+        - name: Fail because the role enabled New Relic
+          ansible.builtin.fail:
+            msg: The role enabled New Relic on PHP {{ php_test_version }}, which the agent does not support.
+      rescue:
+        - name: Find New Relic entries in the conf.d directories
+          ansible.builtin.find:
+            paths:
+              - /etc/php/{{ php_test_version }}/cli/conf.d
+              - /etc/php/{{ php_test_version }}/fpm/conf.d
+            patterns: "*newrelic*"
+            file_type: any
+          register: php_upgrade_verify_newrelic_confd
+
+        - name: Assert the role stopped at the agent check without enabling the module
+          ansible.builtin.assert:
+            that:
+              - ansible_failed_result.msg is search('has no build for PHP ' ~ php_test_version)
+              - php_upgrade_verify_newrelic_confd.matched == 0

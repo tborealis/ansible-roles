@@ -45,6 +45,35 @@
     cache_valid_time: 3600
   notify: Restart php-fpm
 
+- name: Read the extension directory of PHP {{ php_version }}
+  ansible.builtin.command: php{{ php_version }} -n -r 'echo ini_get("extension_dir");'
+  register: php_newrelic_extension_dir
+  changed_when: false
+
+# The package installs the agent only into the PHP versions present when it is
+# installed, so a version added later (a php_version bump) has no module.
+- name: Install the New Relic agent into PHP {{ php_version }}
+  ansible.builtin.command: newrelic-install install
+  args:
+    creates: "{{ php_newrelic_extension_dir.stdout }}/newrelic.so"
+  environment:
+    NR_INSTALL_SILENT: "1"
+  notify: Restart php-fpm
+
+- name: Stat the New Relic module of PHP {{ php_version }}
+  ansible.builtin.stat:
+    path: "{{ php_newrelic_extension_dir.stdout }}/newrelic.so"
+    follow: true
+  register: php_newrelic_module
+
+- name: Assert the New Relic agent supports PHP {{ php_version }}
+  ansible.builtin.assert:
+    that:
+      - php_newrelic_module.stat.exists
+    fail_msg: >-
+      The installed New Relic PHP agent has no build for PHP {{ php_version }};
+      set php_new_relic to false until New Relic supports it.
+
 - name: Apply New Relic settings
   ansible.builtin.template:
     src: newrelic.ini.j2

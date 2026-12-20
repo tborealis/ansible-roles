@@ -61,7 +61,7 @@ release is 3.6.0 alpha, which is what Sury ships.
 | `php_version` | — (required) | PHP version to install; must be one the role supports (8.2–8.6) |
 | `php_fpm` | `true` | Install and manage PHP-FPM |
 | `php_composer` | `true` | Install Composer |
-| `php_new_relic` | `false` | Install the New Relic PHP agent |
+| `php_new_relic` | `false` | Install the New Relic PHP agent; the run fails if the agent has no build for `php_version` (none for 8.6 yet) |
 | `php_remove_other_versions` | `true` | Stop, purge and remove config of other installed PHP versions |
 | `php_unattended_upgrades` | `true` | Let unattended-upgrades install updates from the Sury PHP repository |
 | `php_extensions` | `[]` | Extension names (e.g. `[curl, mbstring]`), installed as `php<version>-<name>`; OPcache is built in from PHP 8.5, so listing `opcache` there fails the run |

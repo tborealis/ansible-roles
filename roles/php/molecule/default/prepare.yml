@@ -1,0 +1,36 @@
+---
+# A host already running the New Relic agent on the distro PHP: the package
+# installed the agent into that version only, so the role has to install it
+# into the version it converges.
+- name: Prepare
+  hosts: all
+  become: true
+  roles:
+    - role: tborealis.roles.apt_keys
+  tasks:
+    - name: Install deb822 dependency
+      ansible.builtin.apt:
+        pkg: python3-debian
+        state: present
+        update_cache: true
+
+    - name: Add the New Relic repository
+      ansible.builtin.deb822_repository:
+        name: newrelic
+        types: [deb]
+        uris: https://apt.newrelic.com/debian/
+        suites: newrelic
+        components: non-free
+        signed_by: /etc/apt/keyrings/newrelic-repo.gpg
+
+    - name: Install the distro PHP CLI
+      ansible.builtin.apt:
+        pkg: php-cli
+        state: present
+        update_cache: true
+
+    - name: Install the New Relic agent for the distro PHP
+      ansible.builtin.apt:
+        pkg: newrelic-php5
+        state: present
+        update_cache: true

@@ -2,8 +2,8 @@
 # Values shared by converge.yml, verify.yml and the pool fixture template.
 # Neither release ships the tested version natively (bookworm: 8.2,
 # trixie: 8.4), so the packages the role installs can only come from the
-# Sury repo it configures; the split also covers an older and the newest
-# supported version.
+# Sury repo it configures, and the New Relic agent prepare.yml installed for
+# the distro version is missing from them.
 php_test_version: "{{ '8.3' if ansible_facts['distribution_release'] == 'bookworm' else '8.5' }}"
 php_test_pool_socket: "/run/php/php{{ php_test_version }}-fpm-molecule.sock"
 php_test_pool_max_children: 3
